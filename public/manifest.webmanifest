@@ -1,0 +1,16 @@
+{
+  "name": "MediVerse",
+  "short_name": "MediVerse",
+  "description": "AI-powered healthcare companion",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

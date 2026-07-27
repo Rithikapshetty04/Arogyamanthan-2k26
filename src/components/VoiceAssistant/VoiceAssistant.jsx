@@ -33,7 +33,7 @@ export default function VoiceAssistant() {
 
       <div className="mt-6 rounded-2xl bg-white/20 p-4 backdrop-blur">
         <p className="text-sm text-emerald-50">{t('voiceHint')}</p>
-        <p className="mt-3 text-lg font-medium">{transcript || 'Say something helpful...'}</p>
+        <p className="mt-3 text-lg font-medium">{transcript || t('voicePromptPlaceholder')}</p>
       </div>
 
       <div className="mt-6 space-y-3">
@@ -41,7 +41,7 @@ export default function VoiceAssistant() {
           <motion.div key={index} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} className="flex items-start gap-3 rounded-2xl bg-white/15 p-3">
             <FiClock className="mt-1 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-white">{item.role === 'assistant' ? t('voiceAssistant') : 'You'}</p>
+              <p className="text-sm font-medium text-white">{item.role === 'assistant' ? t('voiceAssistant') : t('youLabel')}</p>
               <p className="text-sm text-emerald-50">{item.content}</p>
             </div>
           </motion.div>

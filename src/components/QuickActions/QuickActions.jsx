@@ -2,14 +2,14 @@ import { FiActivity, FiShield, FiHeadphones } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 
-const actions = [
-  { title: 'Symptom Check', icon: FiActivity, to: '/symptom-checker' },
-  { title: 'Secure Records', icon: FiShield, to: '/health-locker' },
-  { title: 'Voice Help', icon: FiHeadphones, to: '/voice-consultation' },
-]
-
 export default function QuickActions() {
   const { t } = useLanguage()
+
+  const actions = [
+    { title: t('quickActionSymptomCheck'), icon: FiActivity, to: '/symptom-checker' },
+    { title: t('quickActionSecureRecords'), icon: FiShield, to: '/health-locker' },
+    { title: t('quickActionVoiceHelp'), icon: FiHeadphones, to: '/voice-consultation' },
+  ]
   return (
     <section>
       <h3 className="mb-4 text-xl font-semibold text-slate-900 dark:text-white">{t('quickActions')}</h3>

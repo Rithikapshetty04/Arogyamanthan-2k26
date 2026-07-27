@@ -4,19 +4,19 @@ import PageShell from '../../components/Common/PageShell'
 import { useLanguage } from '../../context/LanguageContext'
 import { assessSymptoms } from '../../services/symptomAssessment'
 import { runSymptomEngine } from '../../ai/symptomEngine'
-import { symptomQuestions } from '../../ai/questionFlow'
 import { analyzeRisk } from '../../ai/riskAnalysis'
 import { generateRecommendation } from '../../ai/healthRecommendation'
 
-const symptoms = [
-  { label: 'Fever', weight: 2 },
-  { label: 'Cough', weight: 1 },
-  { label: 'Chest tightness', weight: 3 },
-  { label: 'Fatigue', weight: 2 },
-]
-
 export default function SymptomChecker() {
   const { t } = useLanguage()
+
+  const symptoms = [
+    { label: t('symptomFever'), weight: 2 },
+    { label: t('symptomCough'), weight: 1 },
+    { label: t('symptomChestTightness'), weight: 3 },
+    { label: t('symptomFatigue'), weight: 2 },
+  ]
+  const symptomQuestions = [t('symptomQuestion1'), t('symptomQuestion2'), t('symptomQuestion3')]
   const [selected, setSelected] = useState([])
   const [step, setStep] = useState(0)
 
@@ -45,16 +45,16 @@ export default function SymptomChecker() {
               </button>
             ))}
           </div>
-          <button onClick={handleSubmit} className="mt-6 rounded-full bg-emerald-600 px-5 py-3 font-semibold text-white">Assess symptoms</button>
+          <button onClick={handleSubmit} className="mt-6 rounded-full bg-emerald-600 px-5 py-3 font-semibold text-white">{t('assessSymptomsButton')}</button>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="rounded-[2rem] border border-slate-200 bg-white/80 p-6 shadow-lg dark:border-slate-700 dark:bg-slate-900/80">
           <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{t('symptomAnalysis')}</h3>
           <div className="mt-5 space-y-3">
             <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700 dark:bg-slate-950 dark:text-slate-200">{result}</p>
-            <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700 dark:bg-slate-950 dark:text-slate-200">AI engine: {engineResult}</p>
-            <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700 dark:bg-slate-950 dark:text-slate-200">Risk level: {risk}</p>
-            <p className="rounded-2xl bg-emerald-50 p-4 text-sm font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">Recommendation: {recommendation}</p>
+            <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700 dark:bg-slate-950 dark:text-slate-200">{t('aiEngineLabel')}: {engineResult}</p>
+            <p className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-700 dark:bg-slate-950 dark:text-slate-200">{t('riskLevelLabel')}: {risk}</p>
+            <p className="rounded-2xl bg-emerald-50 p-4 text-sm font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{t('recommendationLabel')}: {recommendation}</p>
           </div>
         </motion.div>
       </div>

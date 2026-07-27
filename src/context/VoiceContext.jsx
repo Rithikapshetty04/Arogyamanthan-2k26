@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useLanguage } from './LanguageContext'
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition'
 import { useSpeechSynthesis } from '../hooks/useSpeechSynthesis'
 
@@ -7,8 +8,9 @@ const VoiceContext = createContext(null)
 
 export function VoiceProvider({ children }) {
   const navigate = useNavigate()
+  const { t } = useLanguage()
   const [conversation, setConversation] = useState([
-    { role: 'assistant', content: 'How can I help you today?' },
+    { role: 'assistant', content: t('assistantGreeting') },
   ])
   const [lastCommand, setLastCommand] = useState('')
   const { transcript, listening, startListening, stopListening, resetTranscript } = useSpeechRecognition()
@@ -26,7 +28,7 @@ export function VoiceProvider({ children }) {
     if (normalized.includes('contact')) navigate('/contact')
     setLastCommand(command)
     setConversation((prev) => [...prev, { role: 'user', content: command }])
-    speak(`I heard ${command}`)
+    speak(`${t('voiceHeardPrefix')} ${command}`)
   }
 
   const addMessage = (content, role = 'assistant') => {

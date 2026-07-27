@@ -1,14 +1,10 @@
 import { FiHeart } from 'react-icons/fi'
 import { useLanguage } from '../../context/LanguageContext'
 
-const tips = [
-  'Hydrate regularly to support energy and recovery.',
-  'Take short movement breaks every hour while working.',
-  'Keep your environment calm and stress-free whenever possible.',
-]
-
 export default function HealthTips() {
   const { t } = useLanguage()
+
+  const tips = [t('healthTip1'), t('healthTip2'), t('healthTip3')]
   return (
     <section className="rounded-[2rem] border border-slate-200 bg-white/90 p-6 shadow-lg dark:border-slate-700 dark:bg-slate-900/80">
       <div className="flex items-center gap-3">
